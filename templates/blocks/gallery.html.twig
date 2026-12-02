@@ -1,6 +1,6 @@
 {# Several pictures, each through the image template. #}
 <ul>
     {% for image in block.images %}
-        <li>{% include '@Kongtent/blocks/image.html.twig' with { block: image } only %}</li>
+        <li>{{ include('@Kongtent/blocks/image.html.twig', {block: image}, false) }}</li>
     {% endfor %}
 </ul>

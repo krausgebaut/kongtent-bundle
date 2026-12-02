@@ -1,5 +1,6 @@
 /.php-cs-fixer.cache
 /.phpunit.cache/
+/.twig-cs-fixer.cache
 /composer.lock
 /var/
 /vendor/
