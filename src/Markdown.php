@@ -28,17 +28,14 @@ final readonly class Markdown
     public function __construct()
     {
         $environment = new Environment([
-            'html_input' => 'escape',
             'allow_unsafe_links' => false,
+            'html_input' => 'escape',
         ]);
         $environment->addExtension(new InlineMarkdownExtension());
 
         $this->converter = new MarkdownConverter($environment);
     }
 
-    /**
-     * A whole paragraph, wrapper included.
-     */
     public function toHtml(string $markdown): string
     {
         $text = preg_replace(self::REFERENCE, '$1\\[', $markdown) ?? $markdown;
@@ -46,9 +43,6 @@ final readonly class Markdown
         return trim($this->converter->convert($text)->getContent());
     }
 
-    /**
-     * A single paragraph without its wrapper; anything else is refused.
-     */
     public function toInlineHtml(string $markdown): string
     {
         $html = $this->toHtml($markdown);
@@ -57,7 +51,7 @@ final readonly class Markdown
             || false === str_ends_with($html, '</p>')
             || substr_count($html, '<p>') > 1
         ) {
-            throw new \RuntimeException(\sprintf('An inline text has to be one paragraph, "%s" is not.', $markdown));
+            throw new \RuntimeException(\sprintf('An inline text has to be one paragraph, “%s” is not.', $markdown));
         }
 
         return substr($html, 3, -4);

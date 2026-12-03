@@ -61,19 +61,19 @@ final class MarkdownTest extends TestCase
      */
     public static function textsThatOpenLikeABlock(): iterable
     {
-        yield 'ordered list' => ['3. March 2020', '3. March 2020'];
-        yield 'ordered list with a parenthesis' => ['1) First', '1) First'];
         yield 'bullet list' => ['- no item', '- no item'];
-        yield 'heading' => ['# No heading', '# No heading'];
-        yield 'quotation' => ['> No quotation', '&gt; No quotation'];
-        yield 'HTML comment' => ['<!-- Draft -->', '&lt;!-- Draft --&gt;'];
-        yield 'HTML block' => ['<div>Box</div>', '&lt;div&gt;Box&lt;/div&gt;'];
-        yield 'thematic break' => ['_ _ _', '_ _ _'];
         yield 'code fence' => ['```', '```'];
+        yield 'heading' => ['# No heading', '# No heading'];
+        yield 'HTML block' => ['<div>Box</div>', '&lt;div&gt;Box&lt;/div&gt;'];
+        yield 'HTML comment' => ['<!-- Draft -->', '&lt;!-- Draft --&gt;'];
         yield 'indented code' => ['    indented', 'indented'];
         yield 'link reference definition' => ['[x]: https://example.com', '[x]: https://example.com'];
         yield 'link reference definition over two lines' => ["[Two\nLines]: https://example.com", "[Two\nLines]: https://example.com"];
         yield 'link reference definition with an escaped bracket' => ['[a\]b]: https://example.com', '[a]b]: https://example.com'];
+        yield 'ordered list' => ['3. March 2020', '3. March 2020'];
+        yield 'ordered list with a parenthesis' => ['1) First', '1) First'];
+        yield 'quotation' => ['> No quotation', '&gt; No quotation'];
+        yield 'thematic break' => ['_ _ _', '_ _ _'];
     }
 
     public function testASetextUnderlineStaysText(): void
@@ -84,8 +84,8 @@ final class MarkdownTest extends TestCase
     public function testEmphasisAndHardBreaksSurvive(): void
     {
         self::assertSame(
-            "<p><strong>Bold</strong><br />\n<em>Italic</em><br />\nPlain – dashed</p>",
-            (new Markdown())->toHtml("**Bold**  \n*Italic*  \nPlain – dashed"),
+            "<p><strong>Bold</strong><br />\n<em>Italic</em><br />\nPlain—dashed</p>",
+            (new Markdown())->toHtml("**Bold**  \n*Italic*  \nPlain—dashed"),
         );
     }
 

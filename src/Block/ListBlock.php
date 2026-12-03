@@ -11,9 +11,6 @@
 
 namespace Krausgebaut\KongtentBundle\Block;
 
-/**
- * A list, `bullet` or `numbered`, its items rendered.
- */
 final readonly class ListBlock implements Block
 {
     /**

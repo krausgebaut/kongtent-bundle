@@ -11,9 +11,6 @@
 
 namespace Krausgebaut\KongtentBundle\Block;
 
-/**
- * Several pictures in their order, each an `ImageBlock`.
- */
 final readonly class GalleryBlock implements Block
 {
     /**

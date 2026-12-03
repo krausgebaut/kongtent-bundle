@@ -14,9 +14,6 @@ namespace Krausgebaut\KongtentBundle\Tests;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 
-/**
- * The bundle's templates under `@Kongtent`, without a container.
- */
 final class Templates
 {
     public static function twig(): Environment

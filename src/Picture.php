@@ -11,16 +11,13 @@
 
 namespace Krausgebaut\KongtentBundle;
 
-/**
- * A picture in the sizes it exists in, measured by the payload.
- */
 final readonly class Picture
 {
     /**
      * The sources are ordered small to large and never empty. Caption and
      * credit went through `Markdown`; the alternative text is plain text.
      *
-     * @param list<array{url: string, width: int, height: int}> $sources
+     * @param list<array{height: int, url: string, width: int}> $sources
      */
     public function __construct(
         public string $alternativeText,
@@ -30,9 +27,6 @@ final readonly class Picture
     ) {
     }
 
-    /**
-     * The largest size.
-     */
     public function getUrl(): string
     {
         return $this->largest()['url'];
@@ -61,7 +55,7 @@ final readonly class Picture
     }
 
     /**
-     * @return array{url: string, width: int, height: int}
+     * @return array{height: int, url: string, width: int}
      */
     private function largest(): array
     {

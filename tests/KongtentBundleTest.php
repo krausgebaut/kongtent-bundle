@@ -61,7 +61,7 @@ final class KongtentBundleTest extends KernelTestCase
             try {
                 $configuration = $extension->getConfiguration([], new ContainerBuilder());
                 (new Processor())->processConfiguration($configuration, [$config]);
-                self::fail(\sprintf('A configuration without "%s" was accepted.', $missing));
+                self::fail(\sprintf('A configuration without “%s” was accepted.', $missing));
             } catch (InvalidConfigurationException) {
                 self::addToAssertionCount(1);
             }

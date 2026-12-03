@@ -11,9 +11,6 @@
 
 namespace Krausgebaut\KongtentBundle\Block;
 
-/**
- * Running text, rendered from Markdown while the block is built.
- */
 final readonly class ParagraphBlock implements Block
 {
     public function __construct(public string $html)

@@ -18,10 +18,6 @@ use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-/**
- * What kongtent answers, held as long as it says and stood in for by the last
- * good answer when it cannot be read.
- */
 final readonly class Client
 {
     public const string PATH = '/api/v1/content';
@@ -43,8 +39,6 @@ final readonly class Client
     }
 
     /**
-     * Every visible and listed content of the channel, newest first, without blocks.
-     *
      * @return list<Content>
      */
     public function all(): array
@@ -74,8 +68,6 @@ final readonly class Client
     }
 
     /**
-     * Only an answer that could be read becomes the last good one.
-     *
      * @template T
      *
      * @param \Closure(array<string, mixed>|null): T $read
@@ -117,9 +109,9 @@ final readonly class Client
         try {
             $response = $this->http->request('GET', rtrim($this->baseUrl, '/').$path, [
                 'headers' => [self::KEY_HEADER => $this->apiKey],
-                // `timeout` ends a quiet connection, `max_duration` a slow one.
-                'timeout' => self::QUIET_SECONDS,
+                // `max_duration` ends a slow connection, `timeout` a quiet one.
                 'max_duration' => self::TOTAL_SECONDS,
+                'timeout' => self::QUIET_SECONDS,
             ]);
 
             $status = $response->getStatusCode();
@@ -133,12 +125,12 @@ final readonly class Client
             }
 
             if (200 !== $status) {
-                throw new \RuntimeException(\sprintf('The interface answered %d to "%s".', $status, $path));
+                throw new \RuntimeException(\sprintf('The interface answered %d to “%s”.', $status, $path));
             }
 
             $payload = $response->toArray();
         } catch (ExceptionInterface $problem) {
-            throw new \RuntimeException(\sprintf('The interface could not be read at "%s".', $path), 0, $problem);
+            throw new \RuntimeException(\sprintf('The interface could not be read at “%s”.', $path), 0, $problem);
         }
 
         $value = $read($payload);
@@ -158,8 +150,8 @@ final readonly class Client
         $value = $read($kept->get()['payload'] ?? null);
 
         $this->logger->error('The interface could not be read, the last good answer stands in.', [
-            'path' => $path,
             'exception' => $problem,
+            'path' => $path,
         ]);
 
         return $value;

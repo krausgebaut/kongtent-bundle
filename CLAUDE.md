@@ -1,7 +1,23 @@
 # kongtent-bundle
 
-A Symfony bundle that reads contents out of kongtent and renders their blocks; a site requires it from GitHub. `README.md` is the reference for everything the code enforces.
+A Symfony bundle that reads contents out of kongtent, Marcel Kraus's content system, and renders their blocks; a site requires it from GitHub.
+
+@CODING_STANDARDS.md
+
+A push to any branch, and a pull request, runs the quality gates; nothing rolls out—a site moves to a new commit of `main` with `composer update`.
+
+An idea not yet picked up goes into `.scratch/idea-workshop.md`.
 
 ## Agent skills
 
-Issues and specs live as local markdown files under `.scratch/` (`docs/agents/issue-tracker.md`). Triage uses the five canonical roles (`docs/agents/triage-labels.md`). Domain docs are single-context: one `GLOSSARY.md` and `docs/adr/` at the repository root (`docs/agents/domain.md`).
+### Issue tracker
+
+Issues and specs live as local markdown files under `.scratch/`; none of them go to GitHub. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical roles, each label equal to its name. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repository root. See `docs/agents/domain.md`.

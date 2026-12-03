@@ -47,10 +47,6 @@ use League\CommonMark\Renderer\Inline\NewlineRenderer;
 use League\CommonMark\Renderer\Inline\TextRenderer;
 use League\Config\ConfigurationBuilderInterface;
 
-/**
- * CommonMark with its inline half only: no block can start, and a picture in
- * the text becomes a link.
- */
 final class InlineMarkdownExtension implements ConfigurableExtensionInterface
 {
     public function configureSchema(ConfigurationBuilderInterface $builder): void

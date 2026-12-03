@@ -11,9 +11,6 @@
 
 namespace Krausgebaut\KongtentBundle\Block;
 
-/**
- * A quotation; the speaker is a field, not the last line.
- */
 final readonly class QuoteBlock implements Block
 {
     public function __construct(

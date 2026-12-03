@@ -16,8 +16,7 @@ use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
 /**
- * kongtent out of files: `list.json` for the list, `<slug>.json` for one
- * content, `404` for everything else. Under `src/`, because a site binds it.
+ * Under `src/`, because a site binds it.
  */
 final class RecordedClient
 {

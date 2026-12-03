@@ -1,8 +1,8 @@
+/.claude/
 /.php-cs-fixer.cache
 /.phpunit.cache/
+/.scratch/
 /.twig-cs-fixer.cache
 /composer.lock
 /var/
 /vendor/
-/.claude/
-/.scratch/

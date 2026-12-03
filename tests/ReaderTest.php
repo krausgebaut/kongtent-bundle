@@ -141,18 +141,18 @@ final class ReaderTest extends TestCase
      */
     public static function blocksOfTheWrongShape(): iterable
     {
-        yield 'blocks as text' => ['x'];
-        yield 'an item that is nothing' => [[['type' => 'list', 'style' => 'bullet', 'items' => [null]]]];
-        yield 'an item that is a list' => [[['type' => 'list', 'style' => 'bullet', 'items' => [['a']]]]];
-        yield 'items as text' => [[['type' => 'list', 'style' => 'bullet', 'items' => 'a']]];
-        yield 'a gallery without a picture' => [[['type' => 'gallery', 'images' => []]]];
         yield 'a gallery whose picture is text' => [[['type' => 'gallery', 'images' => ['a']]]];
-        yield 'a term without a value' => [[['type' => 'details', 'items' => [['label' => 'Weight']]]]];
+        yield 'a gallery without a picture' => [[['type' => 'gallery', 'images' => []]]];
         yield 'a term list without a term' => [[['type' => 'details', 'items' => []]]];
-        yield 'an embed without an address' => [[['type' => 'embed', 'provider' => null, 'key' => null]]];
+        yield 'a term without a value' => [[['type' => 'details', 'items' => [['label' => 'Weight']]]]];
         yield 'an embed pointing at a script' => [[
             ['type' => 'embed', 'url' => 'javascript:alert(1)', 'provider' => null, 'key' => null],
         ]];
+        yield 'an embed without an address' => [[['type' => 'embed', 'provider' => null, 'key' => null]]];
+        yield 'an item that is a list' => [[['type' => 'list', 'style' => 'bullet', 'items' => [['a']]]]];
+        yield 'an item that is nothing' => [[['type' => 'list', 'style' => 'bullet', 'items' => [null]]]];
+        yield 'blocks as text' => ['x'];
+        yield 'items as text' => [[['type' => 'list', 'style' => 'bullet', 'items' => 'a']]];
     }
 
     public function testAGalleryCarriesItsPicturesInOrder(): void
@@ -179,7 +179,7 @@ final class ReaderTest extends TestCase
         $details = $content->blocks[0];
 
         self::assertInstanceOf(DetailsBlock::class, $details);
-        self::assertSame([['label' => 'Weight <b>', 'html' => '<em>Heavy</em> paper']], $details->items);
+        self::assertSame([['html' => '<em>Heavy</em> paper', 'label' => 'Weight <b>']], $details->items);
     }
 
     public function testAnEmbedKeepsItsAddressWithOrWithoutAProvider(): void
@@ -288,13 +288,13 @@ final class ReaderTest extends TestCase
             [
                 'type' => 'image',
                 'alt' => 'A picture',
-                'caption' => "Lecker 🍅\nZwei.",
+                'caption' => "Tasty 🍅\nTwo.",
                 'credit' => "Å\n\nх",
                 'sources' => [['url' => 'https://k.example/a/large.jpg', 'width' => 800, 'height' => 600]],
             ],
         ]));
 
-        self::assertSame("Lecker 🍅\nZwei.", $content->blocks[0]->picture->caption);
+        self::assertSame("Tasty 🍅\nTwo.", $content->blocks[0]->picture->caption);
         self::assertSame("Å\nх", $content->blocks[0]->picture->credit);
     }
 

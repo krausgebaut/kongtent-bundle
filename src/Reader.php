@@ -86,8 +86,8 @@ final readonly class Reader
             $built[] = match ($type) {
                 'details' => new DetailsBlock(array_map(
                     fn (array $item): array => [
-                        'label' => $this->text($item, 'label', $slug),
                         'html' => $this->markdown->toInlineHtml($this->text($item, 'value', $slug)),
+                        'label' => $this->text($item, 'label', $slug),
                     ],
                     $this->rows($block, 'items', $slug),
                 )),
@@ -110,7 +110,7 @@ final readonly class Reader
                     array_map(
                         fn (mixed $item): string => \is_string($item)
                             ? $this->markdown->toInlineHtml($item)
-                            : throw new \RuntimeException(\sprintf('An item of a list of "%s" is not text.', $slug)),
+                            : throw new \RuntimeException(\sprintf('An item of a list of “%s” is not text.', $slug)),
                         array_values($this->listOf($block, 'items', $slug)),
                     ),
                 ),
@@ -132,8 +132,8 @@ final readonly class Reader
     private function unknown(string $type, string $slug): ?Block
     {
         $this->logger->error('A block of an unknown type is skipped.', [
-            'type' => $type,
             'slug' => $slug,
+            'type' => $type,
         ]);
 
         return null;
@@ -155,7 +155,7 @@ final readonly class Reader
     /**
      * @param array<string, mixed> $data
      *
-     * @return list<array{url: string, width: int, height: int}>
+     * @return list<array{height: int, url: string, width: int}>
      */
     private function sources(array $data, string $slug): array
     {
@@ -168,14 +168,14 @@ final readonly class Reader
                 || false === \is_int($one['width'] ?? null)
                 || false === \is_int($one['height'] ?? null)
             ) {
-                throw new \RuntimeException(\sprintf('A size of a picture of "%s" is incomplete.', $slug));
+                throw new \RuntimeException(\sprintf('A size of a picture of “%s” is incomplete.', $slug));
             }
 
-            $sources[] = ['url' => $one['url'], 'width' => $one['width'], 'height' => $one['height']];
+            $sources[] = ['height' => $one['height'], 'url' => $one['url'], 'width' => $one['width']];
         }
 
         if ([] === $sources) {
-            throw new \RuntimeException(\sprintf('A picture of "%s" carries no size.', $slug));
+            throw new \RuntimeException(\sprintf('A picture of “%s” carries no size.', $slug));
         }
 
         return $sources;
@@ -191,7 +191,7 @@ final readonly class Reader
         $date = \DateTimeImmutable::createFromFormat(\DateTimeInterface::ATOM, $this->text($data, 'date', $slug));
 
         return false === $date
-            ? throw new \RuntimeException(\sprintf('The date of "%s" is not a moment.', $slug)) : $date;
+            ? throw new \RuntimeException(\sprintf('The date of “%s” is not a moment.', $slug)) : $date;
     }
 
     /**
@@ -204,7 +204,7 @@ final readonly class Reader
         $value = $data[$key] ?? [];
 
         if (false === \is_array($value)) {
-            throw new \RuntimeException(\sprintf('The field "%s" of "%s" is not a list.', $key, $slug));
+            throw new \RuntimeException(\sprintf('The field “%s” of “%s” is not a list.', $key, $slug));
         }
 
         return $value;
@@ -221,12 +221,12 @@ final readonly class Reader
 
         foreach ($rows as $row) {
             if (false === \is_array($row)) {
-                throw new \RuntimeException(\sprintf('An entry of "%s" of "%s" is not a record.', $key, $slug));
+                throw new \RuntimeException(\sprintf('An entry of “%s” of “%s” is not a record.', $key, $slug));
             }
         }
 
         return [] === $rows
-            ? throw new \RuntimeException(\sprintf('The field "%s" of "%s" is empty.', $key, $slug)) : $rows;
+            ? throw new \RuntimeException(\sprintf('The field “%s” of “%s” is empty.', $key, $slug)) : $rows;
     }
 
     /**
@@ -240,7 +240,7 @@ final readonly class Reader
 
         return 1 === preg_match('~^https?://~i', $url)
             ? $url
-            : throw new \RuntimeException(\sprintf('The address of an embed of "%s" is no web address.', $slug));
+            : throw new \RuntimeException(\sprintf('The address of an embed of “%s” is no web address.', $slug));
     }
 
     /**
@@ -252,8 +252,8 @@ final readonly class Reader
 
         if (false === \is_string($value) || '' === $value) {
             $message = null === $slug
-                ? \sprintf('The field "%s" is missing.', $key)
-                : \sprintf('The field "%s" of "%s" is missing.', $key, $slug);
+                ? \sprintf('The field “%s” is missing.', $key)
+                : \sprintf('The field “%s” of “%s” is missing.', $key, $slug);
 
             throw new \RuntimeException($message);
         }

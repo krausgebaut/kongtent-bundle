@@ -11,14 +11,10 @@
 
 namespace Krausgebaut\KongtentBundle\Block;
 
-/**
- * A term list, not the HTML `<details>` element. `label` is text, `html` is
- * rendered.
- */
 final readonly class DetailsBlock implements Block
 {
     /**
-     * @param list<array{label: string, html: string}> $items
+     * @param list<array{html: string, label: string}> $items
      */
     public function __construct(public array $items)
     {

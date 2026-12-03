@@ -19,7 +19,7 @@ final class DetailsTest extends TestCase
     public function testTheNameCannotCarryMarkup(): void
     {
         $html = Templates::twig()->render('@Kongtent/blocks/details.html.twig', [
-            'block' => new DetailsBlock([['label' => '<script>alert(1)</script>', 'html' => '<em>heavy</em>']]),
+            'block' => new DetailsBlock([['html' => '<em>heavy</em>', 'label' => '<script>alert(1)</script>']]),
         ]);
 
         self::assertStringNotContainsString('<script>', $html);

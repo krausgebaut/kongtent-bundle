@@ -90,7 +90,7 @@ final class ClientTest extends TestCase
 
         $this->client($http)->all();
 
-        self::assertSame([5.0, 10.0], [$seen['options']['timeout'] ?? null, $seen['options']['max_duration'] ?? null]);
+        self::assertSame([10.0, 5.0], [$seen['options']['max_duration'] ?? null, $seen['options']['timeout'] ?? null]);
     }
 
     public function testARefusalIsNotAnEmptyList(): void
@@ -150,7 +150,7 @@ final class ClientTest extends TestCase
             $client->all();
             $client->all();
 
-            self::assertSame(2, $calls, \sprintf('With "%s" the answer was held.', $cacheControl ?? 'nothing'));
+            self::assertSame(2, $calls, \sprintf('With “%s” the answer was held.', $cacheControl ?? 'nothing'));
         }
     }
 
@@ -250,12 +250,12 @@ final class ClientTest extends TestCase
     }
 
     /**
-     * @param array{url: string, options: array<string, mixed>}|null $seen
+     * @param array{options: array<string, mixed>, url: string}|null $seen
      */
     private function seeing(?array &$seen): MockHttpClient
     {
         $answer = static function (string $method, string $url, array $options) use (&$seen): MockResponse {
-            $seen = ['url' => $url, 'options' => $options];
+            $seen = ['options' => $options, 'url' => $url];
 
             return new MockResponse('{"content":[]}', [
                 'response_headers' => ['content-type' => 'application/json'],
@@ -266,9 +266,6 @@ final class ClientTest extends TestCase
     }
 
     /**
-     * One answer per call, in order: a body, a response as it is, or an
-     * exception to throw.
-     *
      * @param list<string|MockResponse|\Throwable> $answers
      */
     private function answering(int &$calls, array $answers, ?string $cacheControl): MockHttpClient

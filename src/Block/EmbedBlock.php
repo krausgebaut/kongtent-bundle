@@ -11,10 +11,6 @@
 
 namespace Krausgebaut\KongtentBundle\Block;
 
-/**
- * An address elsewhere; `provider` and `key` only where kongtent recognized
- * it.
- */
 final readonly class EmbedBlock implements Block
 {
     public function __construct(

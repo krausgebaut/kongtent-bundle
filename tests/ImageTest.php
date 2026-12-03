@@ -24,7 +24,7 @@ final class ImageTest extends TestCase
                 '"><script>alt</script>',
                 null,
                 null,
-                [['url' => 'https://k.example/a/large.jpg', 'width' => 800, 'height' => 600]],
+                [['height' => 600, 'url' => 'https://k.example/a/large.jpg', 'width' => 800]],
             )),
         ]);
 
@@ -39,7 +39,7 @@ final class ImageTest extends TestCase
                 'alt',
                 'A <a href="https://example.com">caption</a>',
                 '<em>credit</em>',
-                [['url' => 'https://k.example/a/large.jpg', 'width' => 800, 'height' => 600]],
+                [['height' => 600, 'url' => 'https://k.example/a/large.jpg', 'width' => 800]],
             )),
         ]);
 

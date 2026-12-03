@@ -29,6 +29,9 @@ jobs:
       - name: Check the coding style
         run: vendor/bin/php-cs-fixer check --diff
 
+      - name: Check the template style
+        run: vendor/bin/twig-cs-fixer lint templates
+
       # Through xargs: with `-exec` GNU find reports zero even when the linter failed.
       - name: Lint PHP
         run: find src tests -name "*.php" -print0 | xargs -0 -n1 php -l

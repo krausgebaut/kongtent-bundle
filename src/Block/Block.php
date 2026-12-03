@@ -11,9 +11,6 @@
 
 namespace Krausgebaut\KongtentBundle\Block;
 
-/**
- * A block marks structure, never appearance.
- */
 interface Block
 {
     public function getType(): string;
