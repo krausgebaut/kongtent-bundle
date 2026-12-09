@@ -12,7 +12,7 @@ An idea not yet picked up goes into `.scratch/idea-workshop.md`.
 
 ### Issue tracker
 
-Issues and specs live as local markdown files under `.scratch/`; none of them go to GitHub. See `docs/agents/issue-tracker.md`.
+This repository is public, so issues and specs live as GitHub issues labelled `bundle` in kongtent's private repository. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
